@@ -1,0 +1,258 @@
+:root {
+  --bg-color: #050505;
+  --card-bg: rgba(20, 20, 25, 0.6); /* Fondo semi-transparente */
+  --text-main: #ffffff;
+  --text-muted: #9ca3af;
+  --accent: #6a4cff; /* Un morado ligeramente más intenso */
+  --accent-glow: #6a4cff80;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 1. Ajustamos el body para que las luces no generen scrollbars */
+body {
+  position: relative; /* Necesario para ubicar los elementos flotantes */
+  overflow: hidden;   /* Oculta lo que se salga de la pantalla */
+  z-index: 0;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  background:
+    radial-gradient(1200px circle at var(--pointer-x) var(--pointer-y), #7c5cff22, transparent 60%),
+    radial-gradient(900px circle at calc(100% - var(--pointer-x)) calc(100% - var(--pointer-y)), #25f4ee14, transparent 65%),
+    linear-gradient(180deg, #050505 0%, #0a0a0d 50%, #0b0b10 100%);
+  background-size: 160% 160%, 160% 160%, 100% 100%;
+  animation: gradientPan 24s ease-in-out infinite;
+}
+
+/* 2. Creamos la primera luz (Morada) */
+body::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 15%;
+  width: 500px;
+  height: 500px;
+  background: var(--accent); /* Usa tu color morado */
+  filter: blur(120px);       /* El efecto borroso fuerte */
+  border-radius: 50%;
+  opacity: 0.4;
+  z-index: -5; /* Para que quede DETRÁS de la tarjeta */
+  animation: floatOrb 8s infinite ease-in-out alternate;
+}
+
+/* 3. Creamos la segunda luz (Verde/Azulada) */
+body::after {
+  content: '';
+  position: absolute;
+  bottom: 20%;
+  right: 15%;
+  width: 400px;
+  height: 400px;
+  background: #0051ff; /* CAMBIO: Azul profundo en lugar del cian */
+  filter: blur(120px);
+  border-radius: 50%;
+  opacity: 0.35; /* Un poquito más visible */
+  z-index: -1;
+  animation: floatOrb 10s infinite ease-in-out alternate-reverse;
+}
+
+/* 4. Definimos la animación de flotación */
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(60px, -40px) scale(1.1);
+  }
+}
+
+@keyframes gradientPan {
+  0% { background-position: 0% 0%, 0% 100%, 0 0; }
+  50% { background-position: 50% 50%, 50% 0%, 0 0; }
+  100% { background-position: 0% 0%, 0% 100%, 0 0; }
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Tarjeta con efecto cristal (Glassmorphism) */
+.card {
+  width: 100%;
+  max-width: 600px;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px); /* El efecto borroso detrás */
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Animación de entrada */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  background-image: url('../img/icono.jpg'); 
+  background-size: cover;
+  background-position: center;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 30px var(--accent-glow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px var(--accent);
+}
+
+.name {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  /* Texto con gradiente */
+  background: linear-gradient(to right, #fff, #a5b4fc);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.bio {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 500px) {
+  .socials { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Estilo de los botones */
+.social {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.social:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Íconos SVG */
+.icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor; /* Hereda el color del padre */
+}
+
+.label {
+  flex-grow: 1;
+}
+
+/* Colores específicos al pasar el mouse (Hover Colors) */
+.social.instagram:hover { color: #E1306C; border-color: #E1306C; box-shadow: 0 4px 20px rgba(225, 48, 108, 0.2); }
+.social.x:hover { color: #fff; border-color: #fff; box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1); }
+.social.tiktok:hover { color: #00f2ea; border-color: #ff0050; box-shadow: 0 4px 20px rgba(0, 242, 234, 0.15); }
+.social.steam:hover { color: #66c0f4; border-color: #66c0f4; box-shadow: 0 4px 20px rgba(102, 192, 244, 0.2); }
+.social.discord:hover { color: #5865F2; border-color: #5865F2; box-shadow: 0 4px 20px rgba(88, 101, 242, 0.2); }
+.social.twitch:hover { color: #9146FF; border-color: #9146FF; box-shadow: 0 4px 20px rgba(145, 70, 255, 0.2); }
+
+
+.footer-note {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 600px) {
+  body { overflow: auto; animation: none; }
+  body::before, body::after { animation: none; }
+  body::before {
+    top: 15%;
+    left: 10%;
+    width: 280px;
+    height: 280px;
+    filter: blur(80px);
+    opacity: 0.3;
+  }
+  body::after {
+    bottom: 15%;
+    right: 10%;
+    width: 240px;
+    height: 240px;
+    filter: blur(80px);
+    opacity: 0.25;
+  }
+  .card { padding: 24px; border-radius: 18px; }
+  .avatar { width: 96px; height: 96px; margin-bottom: 16px; box-shadow: 0 0 24px var(--accent-glow); }
+  .name { font-size: 1.6rem; }
+  .bio { font-size: 0.9rem; margin-bottom: 24px; line-height: 1.5; }
+  .socials { gap: 10px; }
+  .icon { width: 22px; height: 22px; margin-right: 10px; }
+  .footer-note { font-size: 0.75rem; margin-top: 24px; }
+}
+
+@media (max-width: 360px) {
+  .card { padding: 20px; }
+  .name { font-size: 1.4rem; }
+  .bio { font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  body::before, body::after { animation: none; }
+  .social:hover { transform: none; }
+}
+
+@supports (padding: env(safe-area-inset-top)) {
+  .page {
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}
